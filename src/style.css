@@ -1,0 +1,58 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #f9f1e2;
+  background: #101e20;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 76rem; margin-inline: auto; padding: 1.15rem; }
+header, .dashboard { display: flex; justify-content: space-between; gap: 1rem; }
+header { align-items: center; margin-bottom: .95rem; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.35rem, 3vw, 2.45rem); letter-spacing: -.05em; }
+header p { color: #c9d6d1; font-size: .9rem; margin-top: .2rem; }
+button {
+  background: #243b3d;
+  border: 1px solid #637675;
+  border-radius: .6rem;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  padding: .5rem .75rem;
+}
+button:focus-visible { outline: 3px solid #ffbd80; outline-offset: 3px; }
+#viewport {
+  position: relative;
+  height: clamp(15rem, 57vh, 38rem);
+  border-radius: .85rem;
+  overflow: hidden;
+  background: #bccbc6;
+}
+#viewport canvas { display: block; width: 100%; height: 100%; }
+#fallback { color: #102629; padding: 1rem; }
+.dashboard { margin-top: 1rem; align-items: flex-start; }
+.guide p, #status { color: #c9d6d1; font-size: .88rem; margin-bottom: .5rem; }
+.controls { display: flex; flex-wrap: wrap; gap: .4rem; }
+.controls button {
+  min-width: 48px;
+  padding-inline: .5rem;
+  font-size: 1.35rem;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.controls button[data-pressed] { color: #102629; background: #ffbd80; }
+.details { flex: 0 1 32rem; }
+#project-card { background: #1d3133; padding: .75rem 1rem; margin-bottom: .65rem; border-left: .25rem solid #ffbd80; }
+#project-card[hidden], #fallback[hidden] { display: none; }
+#project-card h2 { font-size: 1.14rem; margin-bottom: .25rem; }
+#project-card p { color: #d7e0da; font-size: .9rem; }
+#browse { font-size: .9rem; }
+@media (max-width: 39rem) {
+  main { padding: .8rem; }
+  .dashboard { flex-direction: column; gap: .8rem; }
+  .details { flex: auto; width: 100%; }
+  #viewport { height: clamp(14rem, 46vh, 28rem); }
+}

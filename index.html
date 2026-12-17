@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portfolio Drive</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Portfolio Drive</h1>
+          <p>Follow the road to the orange project marker.</p>
+        </div>
+        <button id="reset" type="button">Reset car</button>
+      </header>
+      <div id="viewport" aria-label="3D driving scene">
+        <p id="fallback" hidden>WebGL 2 is unavailable. The project details are below the scene.</p>
+      </div>
+      <section class="dashboard" aria-label="Driving controls and project">
+        <div class="guide">
+          <p>Arrow keys or WASD</p>
+          <div class="controls" aria-label="On-screen driving buttons">
+            <button type="button" data-drive="left" aria-label="Steer left">←</button>
+            <button type="button" data-drive="forward" aria-label="Drive forward">↑</button>
+            <button type="button" data-drive="reverse" aria-label="Reverse">↓</button>
+            <button type="button" data-drive="right" aria-label="Steer right">→</button>
+          </div>
+        </div>
+        <div class="details">
+          <p id="status" role="status">Outside the project zone.</p>
+          <article id="project-card" aria-labelledby="project-title" hidden>
+            <h2 id="project-title">RevMatchMarket</h2>
+            <p>A swipe-based used car marketplace built for the Mobile Masterclass.</p>
+          </article>
+          <button type="button" id="browse" aria-controls="project-card" aria-expanded="false">Show project without driving</button>
+        </div>
+      </section>
+      <noscript>Enable JavaScript for the scene. The featured project is RevMatchMarket, a swipe-based used car marketplace.</noscript>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
